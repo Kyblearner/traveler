@@ -1,0 +1,5 @@
+source_id,source_type,location,checked_at,claim_supported,access_limit
+PUB-SRC-001,local_project,C:/Users/kyb/Desktop/traveler,2026-07-15,"Complete local project state selected by the user for publication","Local directory had no Git history before this run"
+PUB-SRC-002,github_repository,https://github.com/Kyblearner/traveler,2026-07-15,"Final public Traveler repository exists and was empty before publication","Repository metadata alone does not validate local file contents"
+PUB-SRC-003,github_relay_pr,https://github.com/Kyblearner/-/pull/1,2026-07-15,"Relay migration note says to copy traveler directory contents to the final repository root once available","Relay PR remains draft and is intentionally not modified by this run"
+PUB-SRC-004,github_auth,gh://github.com/Kyblearner,2026-07-15,"GitHub CLI authentication and push authority verified","Authentication status does not substitute for content validation"

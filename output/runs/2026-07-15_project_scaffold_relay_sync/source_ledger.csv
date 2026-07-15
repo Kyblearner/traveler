@@ -1,0 +1,5 @@
+source_id,source_type,location,checked_at,claim_supported,access_limit
+SRC-001,github_repository,Kyblearner/-,2026-07-15,"Repository identity, private visibility, default branch and collaborator permissions","Repository is a temporary relay rather than the final traveler repository"
+SRC-002,github_pull_request,https://github.com/Kyblearner/-/pull/1,2026-07-15,"PR #1 title, draft/open/unmerged state, head branch, head SHA and eight-file scope","PR metadata confirms staging state but does not itself validate every file body"
+SRC-003,git_remote_branch,agent/traveler-constitution-staging@9e7683fea6219a5d596fd057d3ff184ee7443bf6,2026-07-15,"Pinned branch head and exact traveler subtree contents","Branch may move later; this run is pinned to the recorded commit"
+SRC-004,local_project_state,C:/Users/kyb/Desktop/traveler/CONSTITUTION.md,2026-07-15,"Pre-existing local general constitution version 1.2.0 before scaffold synchronization","Local directory was not a Git repository and had no remote history"
