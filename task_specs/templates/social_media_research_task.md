@@ -1,5 +1,6 @@
 # Social Media Travel Research Task
 
+- template_version: 2.0.0
 - task_id:
 - created_at:
 - city:
@@ -170,27 +171,52 @@ rule_execution_review:
 每个主要候选至少填写：
 
 ```yaml
-suggestion:
-  name:
-  role: primary_anchor|scene_chain|cognition_chain|food_or_lodging_anchor|local_experience|recovery_point|wildcard|alternative
+candidate:
+  schema_version: 2.0.0
+  category: food|lodging|mobility|attraction|scenery|cognition|local_experience|recovery
+  canonical_name:
+  branch_or_room_or_route:
+  location:
+  entity_resolution_status: resolved|needs_entity_resolution|conflicted
+  portfolio_role: primary_anchor|scene_chain|cognition_chain|food_or_lodging_anchor|mobility_experience|local_experience|recovery_point|functional_support|wildcard|alternative
+  value_types: []
   possible_highlight:
-  why_it_may_work:
-  traveler_fit:
-  relationship_fit:
+    mechanism:
+    fit_conditions: []
+    expected_impact: low|medium|high|unknown
+    hit_likelihood: low|medium|high|unknown
+    falsifiers: []
+  why_it_matches_user: []
+  relationship_fit: []
   minimum_viable_version:
   optional_extensions: []
-  connection_logic:
+  connection_logic: []
   core_cognitive_question:
   local_participation_boundary:
-  total_cost_and_friction:
+  total_cost_and_friction: []
+  source_ids: []
   evidence_state: verified|credible|inference|unknown_or_disputed
-  supporting_cases: []
+  local_source_role:
+  supporting_case_ids: []
+  repeated_negative_checks: []
   failure_signals: []
-  shorten_exit_replace_recover:
+  scores:
+    utility_score:
+    evidence_confidence:
+    promotion_risk:
+    state_drift_risk:
+  hard_veto_status: clear|triggered|uncertain
+  main_tradeoffs: []
+  exit_plan:
+    shorten: []
+    abandon_if: []
+    replace_with: []
+    recover_at: []
   recheck_before_departure: []
+  status: strong_recommendation|conditional_recommendation|candidate_to_verify|inspiration|rejected
 ```
 
-“在附近”不是充分的 connection_logic；“高分”“便宜”“网红”也不是充分的 possible_highlight。
+`possible_highlight` 是出发前假设，可以为 `null`；功能性候选无需假装成亮点。“在附近”不是充分的 `connection_logic`；“高分”“便宜”“网红”也不是充分的亮点机制。
 
 ## 9. Required Deliverables
 
@@ -202,6 +228,7 @@ suggestion:
 - [ ] `suggestion_portfolio.md`
 - [ ] `decision_report.md`
 - [ ] `uncertainty_and_rechecks.md`
+- [ ] `post_trip_feedback.md`（仅在旅行后创建）
 
 ## 10. Required Checks
 
@@ -220,4 +247,6 @@ suggestion:
 - What could fail together because of the same weather, booking, transport, operator, or physical demand?
 - What is the minimum viable version, the recovery point, and the first item to abandon?
 - What needs same-day rechecking?
-- After the trip: what illuminated the day, why did it work, and which assumption failed?
+- Is a pre-trip highlight hypothesis being mistaken for a probability or guaranteed outcome?
+- Has any avoidable harm, deception, boundary violation, or serious mismatch been romanticized as a highlight?
+- After the trip: what illuminated the day, why did it work, what cost remained, and which original assumption failed?
