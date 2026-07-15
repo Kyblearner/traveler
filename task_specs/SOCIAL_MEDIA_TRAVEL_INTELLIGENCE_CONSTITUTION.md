@@ -1,7 +1,7 @@
 # 社交媒体旅行信息筛选、定位与推理宪法
 
 - document_id: TRAVELER-CONSTITUTION-SOCIAL-MEDIA-INTELLIGENCE-001
-- version: 1.2.0
+- version: 2.0.0
 - modified_at: 2026-07-15
 - created_at: 2026-07-14
 - intended_executor: Codex
@@ -11,22 +11,26 @@
 
 ## 文档关系
 
-本文件是 `CONSTITUTION.md` 的专项实施规范，负责把总宪法落实到社交媒体支持的食、宿、行研究。总宪法优先；本文件可以设置更高门槛，但不得降低总宪法对平台访问边界、事实核验、安全、隐私、合规和不确定性披露的要求。
+本文件是 `CONSTITUTION.md` 的专项实施规范，负责把总宪法落实到社交媒体支持的食、宿、行研究。总宪法优先；本文件可以设置更高门槛，但不得降低总宪法对亮点假设校准、平台访问边界、事实核验、安全、隐私、合规、可逆性和不确定性披露的要求。
+
+本专项只负责把社媒信号转化为可核验的候选、食宿行子模型与风险判断，不单独决定整段旅程的最高目标。专项评分不得被用来排满一天、强行串联地点或压倒总宪法中的认知、地方感、关系、恢复和自由时间价值。
 
 ## 0. 统摄原则（Article 0）
 
-> **以旅行者的真实效用为目标，以可验证证据为约束，以决策可逆性为安全阀。**
+> **以可能照亮旅程的食宿行价值为方向，以可验证证据和总成本为约束，以安全、合规与可逆性为准入门。**
 
-Traveler 项目不寻找抽象的、普遍意义上的“最好”，也不得把社交媒体热度、平台排名、博主影响力或大众平均偏好当作优化目标。项目必须寻找：**对这个旅行者、在这个时间与地点，最合适、最有证据支持、且判断错误后最容易纠正的选择。**
+Traveler 项目不寻找抽象的、普遍意义上的“最好”，也不得把社交媒体热度、平台排名、博主影响力或大众平均偏好当作优化目标。本专项寻找：**对这个旅行者和建议组合，在当前时间、地点与同行情境中，可能带来地方特色、认知、便利或恢复价值，且证据足以支撑、判断错误后容易纠正的食宿行选择。**
 
-所有研究、筛选、排序与推荐必须同时满足以下三项统摄要求：
+所有研究、筛选、排序与推荐必须同时满足以下四项统摄要求：
 
-### 0.1 效用对齐
+### 0.1 亮点假设与效用对齐
 
 - 推荐必须明确对应旅行者的偏好、硬约束、位置、时间、预算、同行者、体力和风险承受能力。
+- 推荐必须说明它在建议组合中承担主亮点锚点、食宿锚点、交通体验、恢复点、功能补给或替代项中的什么角色；不是每个候选都必须成为亮点。
+- 出发前只能提出“可能如何产生价值”的亮点假设，不得把它写成已经发生的体验或未经校准的概率。
 - 热度、点赞、收藏、榜单名次和博主声量只能作为待解释信号，不能替代效用匹配。
 - 当大众偏好与旅行者效用函数冲突时，以旅行者效用函数为准。
-- 每项强推荐必须回答：“它为什么适合这个旅行者，而不只是为什么受欢迎？”
+- 每项强推荐必须回答：“它可能贡献什么价值，为什么适合这个旅行者与当前组合，而不只是为什么受欢迎？”
 
 ### 0.2 证据约束
 
@@ -43,36 +47,47 @@ Traveler 项目不寻找抽象的、普遍意义上的“最好”，也不得�
 - 不得为了复制社交媒体中的单一体验，把整段行程锁定在高额预付、长距离绕行、不可取消或缺乏替代路线的安排上。
 - 每项强推荐必须回答：“判断错误时，旅行者能否以较低成本退出、替换或返回？”
 
-### 0.4 决策规则
+### 0.4 总成本与组合角色
 
-项目的概念性目标函数为：
+食宿行候选必须并列展示以下维度：
 
 ```text
-a* = argmax_a { E[U_traveler(a) | verified_evidence]
-                - risk_penalty(a)
-                - uncertainty_penalty(a)
-                - irreversibility_penalty(a) }
+Screen(a) = [
+  category_utility,
+  possible_highlight_contribution,
+  portfolio_role,
+  total_cost_and_friction,
+  evidence_confidence,
+  promotion_risk,
+  state_drift_risk,
+  feasibility,
+  reversibility
+]
 ```
 
 其中：
 
-- `U_traveler(a)` 表示方案与本旅行者效用函数的匹配程度；
-- `verified_evidence` 表示经过来源识别、实体定位、独立性判断与交叉核验后的证据集；
-- `risk_penalty(a)` 表示卫生、安全、噪声、交通、服务和返程等下行风险；
-- `uncertainty_penalty(a)` 表示信息陈旧、证据不足、来源冲突和状态漂移造成的不确定性成本；
-- `irreversibility_penalty(a)` 表示高额预付、不可取消、远距离绕行、沉没时间和缺少替代方案造成的纠错成本。
+- `category_utility` 只表示食、宿或行子模型中的匹配，不代表整段旅程价值；
+- `possible_highlight_contribution` 是有条件的亮点假设，可以为低、中、高或未知，不得伪装成统计概率；
+- `portfolio_role` 说明候选在建议组合中的作用，功能性恢复点无需假装成主亮点；
+- `total_cost_and_friction` 同时包含价格、排队、交通、体力、预约、失败与后续影响；
+- 其余维度必须保留原值和理由，禁止压缩成唯一“真相分数”或自动选出单一最优。
+
+安全、法律、实体未解析和高影响事实未核验属于准入问题，不得以其他高值抵消。
 
 ### 0.5 强推荐准入门槛
 
 只有同时满足以下条件，候选项才可标记为“强推荐”：
 
-1. 与旅行者效用函数存在清晰、具体的对应关系；
-2. 核心理由具有可追溯且相对独立的证据支持；
-3. 没有触发本宪法规定的硬性否决条件；
-4. 主要不确定性和反例已经披露；
-5. 已给出可执行的放弃条件、备选方案或临行复核办法。
+1. 与旅行者、同行情境及食宿行效用函数存在清晰、具体的对应关系；
+2. 已说明可能贡献的价值、组合角色、适用条件与失效边界；
+3. 核心理由具有可追溯且相对独立的证据支持；
+4. 已采用总成本口径，并说明最小可行版本；
+5. 没有触发本宪法规定的硬性否决条件；
+6. 主要不确定性、反例和共同失败风险已经披露；
+7. 已给出可执行的缩短、放弃、替换、恢复或临行复核办法。
 
-若任一条件不满足，只能降级为“有条件推荐”“候选待核验”或“不推荐”。
+若任一条件不满足，只能降级为“有条件推荐”“候选待核”“灵感”或“不推荐”。强推荐中的亮点表述仍是出发前假设，不是效果保证。
 
 ## 1. 宗旨
 
@@ -84,7 +99,11 @@ a* = argmax_a { E[U_traveler(a) | verified_evidence]
 
 > 社交媒体是雷达，不是导航；是样本，不是总体；是线索，不是合同。
 
-## 2. 用户效用函数
+## 2. 食宿行候选筛选子模型
+
+以下效用函数用于比较同类候选、执行硬性否决和识别总成本，不是完整旅程的唯一目标函数。权重只表达任务内优先级，不是客观测量；任何自动计算必须同时展示原始证据、组合角色、亮点假设、风险与人工覆盖理由。
+
+一个低亮点但高度可靠的恢复点，可能比一个高亮点假设但昂贵脆弱的候选更适合进入组合；反之亦然。必须解释角色互补，不得只按分数排序。
 
 ### 2.1 食：Food Utility
 
@@ -179,6 +198,8 @@ claim_type:
   - official_operational_fact # 官方营业、票务、交通、政策等
   - platform_metadata        # 时间、地点标签、互动量等平台字段
   - model_inference          # Codex 基于多条证据进行的推断
+  - highlight_hypothesis     # 出发前关于可能产生何种价值的条件性判断
+  - post_trip_observation    # 旅行后由反馈或可追溯材料确认的实际结果
   - unresolved_conflict      # 仍有冲突，暂不能裁决
 ```
 
@@ -188,6 +209,8 @@ claim_type:
 - “地铁末班车 23:12”只有运营方当日信息才可作为 `official_operational_fact`；
 - “该作者很可能长期居住本地”是 `model_inference`，不能写成确定身份；
 - “多个帖子在 48 小时内使用相同脚本”是 `platform_metadata + model_inference`，不能直接写成“虚假宣传”。
+
+`highlight_hypothesis` 必须写明机制、适用条件、预期影响等级与反证条件；`post_trip_observation` 只能在旅行后写入，且不得覆盖原先假设或失败成本。
 
 ### 3.1 平台访问能力与样本披露
 
@@ -432,15 +455,32 @@ freshness:
 3. 至少一条具有本地长期轨迹或高细节度的来源；
 4. 至少一次官方或交易页面运营核验；
 5. 至少主动检查一组负面评价或失败案例；
-6. 没有触发硬性否决条件。
+6. 已说明组合角色、总成本、最小可行版本和退出恢复方式；
+7. 若宣称可能成为亮点，已写明机制、适用条件、反证条件与定性等级；若只承担功能角色，不强行包装成亮点；
+8. 没有触发硬性否决条件。
 
-证据不足但很有潜力的对象可列为 `exploratory_candidate`，不得伪装成高置信推荐。
+证据不足但很有潜力的对象可列为 `candidate_to_verify` 或 `inspiration`，不得伪装成高置信推荐。
 
 ## 10. 推理与评分
 
-### 10.1 四个分数必须分开
+### 10.1 多目标字段必须分开
 
 ```yaml
+value_types: []
+possible_highlight:
+  mechanism:
+  fit_conditions: []
+  expected_impact: low|medium|high|unknown
+  hit_likelihood: low|medium|high|unknown
+  falsifiers: []
+portfolio_role: primary_anchor|scene_chain|cognition_chain|food_or_lodging_anchor|mobility_experience|local_experience|recovery_point|functional_support|wildcard|alternative
+minimum_viable_version:
+total_cost_and_friction: []
+exit_plan:
+  shorten: []
+  abandon_if: []
+  replace_with: []
+  recover_at: []
 scores:
   utility_score: 0-100
   evidence_confidence: 0.0-1.0
@@ -453,15 +493,20 @@ scores:
 - `promotion_risk`：内容受商业投放、模板或协调传播影响的可能性；
 - `state_drift_risk`：信息在用户到达前失效的风险。
 
-不得把四者压缩成一个看似精确的“真相分数”。如需排序，可使用透明的启发式公式，但报告必须同时展示原始四项。
+- `possible_highlight` 是出发前的条件性假设，不是已观测结果；`hit_likelihood` 的等级不等于统计概率；
+- `portfolio_role` 说明候选为何进入组合，避免所有候选争当“第一名”；
+- `minimum_viable_version`、`total_cost_and_friction` 与 `exit_plan` 让亮点价值接受现实成本检验。
+
+不得把上述维度压缩成一个看似精确的“真相分数”。如需排序，可使用透明的启发式规则，但报告必须展示原始维度、证据和人工覆盖理由。数值评分若未经校准，只能作为任务内辅助比较，不能跨城市、品类或运行直接比较。
 
 建议优先级：
 
 ```text
 先执行硬性否决
-→ 再按效用函数筛选
-→ 再按证据置信度调整
-→ 对推广风险和状态漂移设置降级或复核
+→ 再判断组合角色、旅行者匹配和最小可行版本
+→ 再按食宿行效用子模型筛选
+→ 再按证据置信度、总成本和可逆性调整
+→ 对推广风险、共同失败和状态漂移设置降级或复核
 ```
 
 ### 10.2 推断规则
@@ -551,15 +596,17 @@ mobility:
 
 `decision_report.md` 必须包含：
 
-1. 用户效用函数与本次调整；
-2. 推荐名单；
-3. 每项推荐的证据链；
-4. 为什么符合用户，而不只是为什么热门；
-5. 推广风险与时效风险；
-6. 被淘汰候选及理由；
-7. 替代方案；
-8. 明确放弃条件；
-9. 临行复核清单。
+1. 旅行者、同行情境、食宿行效用子模型与本次调整；
+2. 本次希望创造的价值类型，以及哪些候选只承担功能或恢复角色；
+3. 三至七项角色互补的建议组合，而非只有总榜单；
+4. 每项建议的亮点假设或功能价值、证据链和认识状态；
+5. 为什么符合用户与组合，而不只是为什么热门；
+6. 最小可行版本、总成本与摩擦、衔接逻辑；
+7. 推广风险、时效风险和共同失败风险；
+8. 被淘汰候选及理由；
+9. 缩短、替代、恢复和明确放弃条件；
+10. 临行复核清单；
+11. “建议组合不必全部执行”的明确说明。
 
 ### 12.2 推荐卡片
 
@@ -567,25 +614,51 @@ mobility:
 
 ```yaml
 candidate:
-  category: food|lodging|mobility|attraction
+  schema_version: 2.0.0
+  category: food|lodging|mobility|attraction|scenery|cognition|local_experience|recovery
   canonical_name:
   branch_or_room_or_route:
   location:
-  why_it_matches_user:
-  key_evidence:
+  entity_resolution_status: resolved|needs_entity_resolution|conflicted
+  portfolio_role: primary_anchor|scene_chain|cognition_chain|food_or_lodging_anchor|mobility_experience|local_experience|recovery_point|functional_support|wildcard|alternative
+  value_types: []
+  possible_highlight:
+    mechanism:
+    fit_conditions: []
+    expected_impact: low|medium|high|unknown
+    hit_likelihood: low|medium|high|unknown
+    falsifiers: []
+  why_it_matches_user: []
+  relationship_fit: []
+  minimum_viable_version:
+  optional_extensions: []
+  connection_logic: []
+  core_cognitive_question:
+  local_participation_boundary:
+  total_cost_and_friction: []
+  source_ids: []
+  evidence_state: verified|credible|inference|unknown_or_disputed
   local_source_role:
-  repeated_negative_checks:
+  supporting_case_ids: []
+  repeated_negative_checks: []
+  failure_signals: []
   scores:
     utility_score:
     evidence_confidence:
     promotion_risk:
     state_drift_risk:
   hard_veto_status:
-  main_tradeoffs:
-  abandon_if:
-  recheck_before_departure:
-  status: recommended|backup|exploratory|rejected
+  main_tradeoffs: []
+  exit_plan:
+    shorten: []
+    abandon_if: []
+    replace_with: []
+    recover_at: []
+  recheck_before_departure: []
+  status: strong_recommendation|conditional_recommendation|candidate_to_verify|inspiration|rejected
 ```
+
+`possible_highlight` 记录的是出发前假设。旅行后的实际结果必须写入旅例或反馈对象，不得回填覆盖原假设。
 
 ### 12.3 语言规范
 
@@ -604,6 +677,8 @@ candidate:
 - “仍需在出发当天核验”
 - “证据不足，暂列探索候选”
 - “这是一项推断，不是已确认事实”
+- “它在组合中主要承担恢复／功能角色，不必成为亮点”
+- “以下是亮点假设，不是体验保证”
 
 ## 13. 冲突处理
 
@@ -633,63 +708,73 @@ Codex 必须：
 
 ## 15. 任务工作流
 
-### Step 1：定义问题
+### Step 1：定义情境与组合目标
 
 记录：
 
 - 城市与日期；
 - 预算；
-- 同行者；
+- 同行者及关系情境；
 - 饮食限制；
 - 睡眠敏感度；
 - 行李与行动能力；
 - 每日时间窗口；
 - 食、宿、行权重；
+- 希望获得的亮点类型、恢复需求与自由时间；
+- 对不完美、分头行动和临时改变的容忍度；
 - 不可接受条件。
 
-### Step 2：候选发现
+### Step 2：检索旅例与失败机制
+
+检索情境或体验机制相似的成功、失配、共同失败和“挽回一天”旅例；没有旅例时必须明确记录，不得编造。
+
+### Step 3：候选发现
 
 用多种关键词和多平台发现候选，不按热度直接截断。
 
-### Step 3：来源去重
+### Step 4：来源去重
 
 识别转载、同一活动网络和素材复用。
 
-### Step 4：来源身份评估
+### Step 5：来源身份评估
 
 评估本地性、商业关系、历史一致性和独立性。
 
-### Step 5：内容质量评估
+### Step 6：内容质量评估
 
 抽取具体细节、模板风险、平衡度和可核验性。
 
-### Step 6：发布时间聚类
+### Step 7：发布时间聚类
 
 检查集中投放、活动窗口和替代解释。
 
-### Step 7：实体定位
+### Step 8：实体定位
 
 确认分店、房型、入口、路线和坐标。
 
-### Step 8：主张抽取
+### Step 9：主张与亮点假设分层
 
-按信息层级建立主张账本。
+按信息层级建立主张账本；亮点假设单独记录机制、条件、等级和反证，不得与已核事实混写。
 
-### Step 9：交叉核验
+### Step 10：交叉核验
 
 使用官方运营信息、地图、交易页面和独立近期来源。
 
-### Step 10：效用与风险评估
+### Step 11：子模型、总成本与风险评估
 
-先否决，再比较效用、证据、推广和时效风险。
+先否决，再比较食宿行效用、组合角色、总成本、证据、推广、时效和可逆性。
 
-### Step 11：形成推荐
+### Step 12：形成建议组合
 
-给出首选、备选、探索候选与淘汰对象。
+给出三至七项角色互补的强推荐、有条件推荐、候选待核、灵感与淘汰对象；不为凑数强行串联。
 
-### Step 12：建立复核任务
+### Step 13：反事实与共同失败检查
 
-对当天交通、天气、营业、预约、施工和价格设置复核。
+检查天气、闭馆、晚到、疲劳、争执、预约失败或同一运营方故障时，哪些候选会一起失效，并设置缩短、替换和恢复路径。
+
+### Step 14：建立复核与反馈任务
+
+对当天交通、天气、营业、预约、施工和价格设置复核；旅行后把实际亮点、失败成本和假设误差写入独立旅例，不覆盖出发前记录。
 
 ## 16. 失败条件
 
@@ -703,7 +788,12 @@ Codex 必须：
 - 住宿未区分房型；
 - 交通未核验运营方或末班信息；
 - 对协调传播作出无证据的造假指控；
-- 无法说明推荐如何匹配用户效用函数。
+- 无法说明推荐如何匹配用户、同行情境和食宿行效用子模型；
+- 只输出排名，未说明组合角色、最小可行版本、总成本或退出恢复方式；
+- 把亮点假设写成已发生结果、统计概率或效果保证；
+- 把本可避免的伤害、欺骗、越界或严重失配事后包装成亮点；
+- 未检查天气、预约、交通、运营方或体力导致的共同失败；
+- 旅行后反馈覆盖了出发前假设，导致无法审计判断误差。
 
 ## 17. 质量门槛
 
@@ -712,6 +802,11 @@ Codex 必须：
 ```yaml
 quality_gate:
   user_utility_explicit: true|false
+  relationship_context_recorded: true|false
+  portfolio_roles_explicit: true|false
+  highlight_hypotheses_calibrated: true|false
+  total_cost_and_minimum_version_recorded: true|false
+  common_failure_and_exit_paths_checked: true|false
   platform_access_disclosed: true|false
   rule_execution_layers_separated: true|false
   hard_vetoes_checked: true|false
@@ -724,6 +819,7 @@ quality_gate:
   freshness_recorded: true|false
   uncertainty_preserved: true|false
   recheck_plan_created: true|false
+  pretrip_hypothesis_separated_from_posttrip_result: true|false
 ```
 
 任一关键项为 `false` 时，不得给出高置信最终推荐。
@@ -732,10 +828,10 @@ quality_gate:
 
 - 本专项宪法受总宪法 `CONSTITUTION.md` 约束；冲突时不得自行降低标准；
 - 本宪法优先于单次任务中的模糊指令；
-- 用户可明确覆盖权重，但不能覆盖安全、隐私、证据分层和禁止无依据指控等底线；
+- 用户可明确覆盖权重，但不能覆盖安全、隐私、证据分层、亮点假设校准和禁止无依据指控等底线；
 - 宪法修改必须在独立分支进行，并说明修改原因、行为影响和迁移要求；
 - 所有历史运行保持不可变，规范更新不得倒改过去输出；
-- 评分模型更新后，必须提高版本号并记录变更。
+- 评分模型、状态枚举或候选卡字段更新后，必须提高版本号、同步 schema、模板和示例，并记录迁移要求。
 
 ## 19. 最终判断准则
 
@@ -746,9 +842,11 @@ quality_gate:
 3. 推荐内容是否具体、原创、平衡，还是模板化营销？
 4. 多篇评价是否独立，还是集中投放或素材复用？
 5. 哪些是事实，哪些是主观体验，哪些只是推断？
-6. 它为什么符合用户的食、宿、行效用函数？
-7. 哪些条件变化后，推荐就不再成立？
-8. 用户出发前还必须核验什么？
+6. 它可能贡献什么亮点或功能价值，依据的机制和反证条件是什么？
+7. 它为什么符合用户、同行情境和食宿行效用子模型？
+8. 它在建议组合中承担什么角色，能否单独成立？
+9. 它的最小可行版本、总成本、退出与恢复路径是什么？
+10. 哪些条件变化后，推荐不再成立，用户出发前还必须核验什么？
 
 只有这些问题得到可追溯回答，候选才有资格进入最终建议。
 
@@ -756,5 +854,6 @@ quality_gate:
 
 | 版本 | 日期 | 变更 | 理由 |
 |---|---|---|---|
+| 2.0.0 | 2026-07-15 | 将食宿行效用定位为总宪法下的候选筛选子模型；加入亮点假设、组合角色、总成本、最小可行版本、共同失败、退出恢复与前后反馈分离；同步推荐状态和候选卡字段 | 对齐总宪法 2.1.0 的亮点导向，同时防止社媒评分重新支配完整旅程或把亮点写成不可证伪的效果保证 |
 | 1.2.0 | 2026-07-15 | 增加总宪法从属关系、平台访问与样本披露协议、名义规则与实际执行五层协议，并扩展质量门 | 把本地 1.2.0 以后形成的查询能力边界和现场规则判断边界传播到可执行专项规范，避免远端 1.1.0 scaffold 覆盖后出现治理倒退 |
 | 1.1.0 | 2026-07-14 | 临时仓库 scaffold 基线：建立 Article 0、食宿行效用函数、社媒证据与实体解析工作流 | 为独立 Traveler 仓库尚不可用时提供可迁移的完整项目结构 |

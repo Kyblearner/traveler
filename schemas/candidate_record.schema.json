@@ -1,22 +1,36 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Traveler Candidate Record",
+  "title": "Traveler Candidate Record v2",
   "type": "object",
   "required": [
+    "schema_version",
     "category",
     "canonical_name",
     "entity_resolution_status",
+    "portfolio_role",
+    "possible_highlight",
+    "minimum_viable_version",
+    "total_cost_and_friction",
+    "evidence_state",
     "scores",
     "hard_veto_status",
+    "exit_plan",
     "status"
   ],
   "properties": {
+    "schema_version": {
+      "const": "2.0.0"
+    },
     "category": {
       "enum": [
         "food",
         "lodging",
         "mobility",
-        "attraction"
+        "attraction",
+        "scenery",
+        "cognition",
+        "local_experience",
+        "recovery"
       ]
     },
     "canonical_name": {
@@ -41,6 +55,125 @@
         "conflicted"
       ]
     },
+    "portfolio_role": {
+      "enum": [
+        "primary_anchor",
+        "scene_chain",
+        "cognition_chain",
+        "food_or_lodging_anchor",
+        "mobility_experience",
+        "local_experience",
+        "recovery_point",
+        "functional_support",
+        "wildcard",
+        "alternative"
+      ]
+    },
+    "value_types": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "scenic_or_sensory",
+          "cognitive",
+          "insight_or_inspiration",
+          "local_embeddedness",
+          "food",
+          "lodging_or_recovery",
+          "mobility_experience",
+          "relationship_or_shared_memory",
+          "functional_support"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "possible_highlight": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "required": [
+        "mechanism",
+        "fit_conditions",
+        "expected_impact",
+        "hit_likelihood",
+        "falsifiers"
+      ],
+      "properties": {
+        "mechanism": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fit_conditions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "expected_impact": {
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "unknown"
+          ]
+        },
+        "hit_likelihood": {
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "unknown"
+          ]
+        },
+        "falsifiers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "relationship_fit": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "minimum_viable_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "optional_extensions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "connection_logic": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "core_cognitive_question": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "local_participation_boundary": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "total_cost_and_friction": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
     "platform_sample_scope": {
       "enum": [
         "complete_check",
@@ -56,6 +189,38 @@
       }
     },
     "source_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidence_state": {
+      "enum": [
+        "verified",
+        "credible",
+        "inference",
+        "unknown_or_disputed"
+      ]
+    },
+    "local_source_role": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "supporting_case_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "repeated_negative_checks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "failure_signals": {
       "type": "array",
       "items": {
         "type": "string"
@@ -162,11 +327,41 @@
         "type": "string"
       }
     },
-    "abandon_if": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      }
+    "exit_plan": {
+      "type": "object",
+      "required": [
+        "shorten",
+        "abandon_if",
+        "replace_with",
+        "recover_at"
+      ],
+      "properties": {
+        "shorten": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "abandon_if": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "replace_with": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "recover_at": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
     },
     "recheck_before_departure": {
       "type": "array",
@@ -176,12 +371,52 @@
     },
     "status": {
       "enum": [
-        "recommended",
-        "backup",
-        "exploratory",
+        "strong_recommendation",
+        "conditional_recommendation",
+        "candidate_to_verify",
+        "inspiration",
         "rejected"
       ]
     }
   },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "strong_recommendation"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "source_ids"
+        ],
+        "properties": {
+          "entity_resolution_status": {
+            "const": "resolved"
+          },
+          "possible_highlight": {
+            "type": "object"
+          },
+          "source_ids": {
+            "minItems": 3
+          },
+          "evidence_state": {
+            "enum": [
+              "verified",
+              "credible"
+            ]
+          },
+          "hard_veto_status": {
+            "const": "clear"
+          }
+        }
+      }
+    }
+  ],
   "additionalProperties": true
 }

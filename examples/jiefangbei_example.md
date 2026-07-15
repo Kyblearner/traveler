@@ -7,6 +7,15 @@ task_id: TRAVEL-CHONGQING-JFB-EXAMPLE
 city: 重庆
 travel_dates: 2026-07-14/2026-07-16
 categories: [food, lodging, mobility]
+relationship_context:
+  mode: trusted_companions
+  need_for_alone_time: low
+  imperfect_day_tolerance: medium
+desired_value_types:
+  - local_food
+  - cognitive
+  - lodging_or_recovery
+primary_question_to_understand: 山城地形如何塑造交通、商业与日常生活？
 traveler_profile:
   food:
     priorities:
@@ -27,6 +36,12 @@ hard_constraints:
   - 不以直线距离代替真实步行高差
   - 不接受近期多来源重复出现的严重卫生问题
   - 不接受房型不明的隔音结论
+portfolio_policy:
+  preferred_number_of_suggestions: 3-7
+  free_time_required: true
+  minimum_viable_version_required: true
+  common_failure_check_required: true
+  highlight_hypothesis_separate_from_result: true
 social_media_review:
   local_source_priority: true
   template_language_review: required
@@ -46,3 +61,10 @@ same_day_rechecks:
 3. 集中发布是否由新店开业或平台活动解释？
 4. 酒店隔音评价是否对应同一房型、楼层与朝向？
 5. 从住宿到轨道站的路径是否包含大坡、长台阶或夜间不便？
+6. 哪个候选可能成为亮点，机制和反证条件是什么？
+7. 哪个候选只承担恢复或功能角色，不必包装成亮点？
+8. 雨天、索道停运或同行者疲劳时，哪些候选会一起失效？
+9. 最小可行版本和第一放弃项分别是什么？
+10. 旅行后的实际结果如何单独记录，而不覆盖出发前假设？
+
+结构化候选示例见 `candidate_record_v2_example.json`；其中所有内容均为 schema 演示，不构成现实推荐。

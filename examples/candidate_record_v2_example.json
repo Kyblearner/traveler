@@ -1,0 +1,68 @@
+{
+  "schema_version": "2.0.0",
+  "category": "food",
+  "canonical_name": "示例恢复型餐饮候选（非现实推荐）",
+  "branch_or_room_or_route": null,
+  "location": null,
+  "entity_resolution_status": "resolved",
+  "portfolio_role": "functional_support",
+  "value_types": [
+    "food",
+    "functional_support"
+  ],
+  "possible_highlight": null,
+  "why_it_matches_user": [
+    "示例：靠近当天核心锚点，适合作为低决策成本补给"
+  ],
+  "relationship_fit": [
+    "示例：便于同行者在偏好不同时快速完成用餐"
+  ],
+  "minimum_viable_version": "示例：只完成一顿无需预约的简餐",
+  "optional_extensions": [],
+  "connection_logic": [
+    "示例：位于核心锚点与返程站点之间"
+  ],
+  "core_cognitive_question": null,
+  "local_participation_boundary": null,
+  "total_cost_and_friction": [
+    "价格、排队和营业状态均待现实任务核验"
+  ],
+  "platform_sample_scope": "lead_only",
+  "source_ids": [],
+  "evidence_state": "unknown_or_disputed",
+  "local_source_role": null,
+  "supporting_case_ids": [],
+  "repeated_negative_checks": [],
+  "failure_signals": [
+    "无法确认营业状态",
+    "现场排队超过任务上限"
+  ],
+  "scores": {
+    "utility_score": 50,
+    "evidence_confidence": 0,
+    "promotion_risk": 0,
+    "state_drift_risk": 1
+  },
+  "hard_veto_status": "uncertain",
+  "main_tradeoffs": [
+    "功能可靠性优先于亮点潜力"
+  ],
+  "exit_plan": {
+    "shorten": [
+      "改为外带"
+    ],
+    "abandon_if": [
+      "未完成现实实体与营业核验"
+    ],
+    "replace_with": [
+      "使用同一街区已核验的便利补给点"
+    ],
+    "recover_at": [
+      "返回核心锚点附近的公共休息空间"
+    ]
+  },
+  "recheck_before_departure": [
+    "现实任务中重新核验实体、营业、价格和排队"
+  ],
+  "status": "candidate_to_verify"
+}

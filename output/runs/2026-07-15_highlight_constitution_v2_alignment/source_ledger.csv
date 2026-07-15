@@ -1,0 +1,7 @@
+source_id,source_type,location,version_or_commit,collected_at,role,verification_status
+GOV-001,git_branch,origin/agent/highlight-centered-constitution,1388eeed9752b7ce1ece1f82f900482b0a44e437,2026-07-15,pulled highlight-centered draft,verified_local_ref
+GOV-002,project_constitution,main:CONSTITUTION.md,1.3.0,2026-07-15,pre-draft governance baseline,read_complete
+GOV-003,specialized_constitution,main:task_specs/SOCIAL_MEDIA_TRAVEL_INTELLIGENCE_CONSTITUTION.md,1.2.0,2026-07-15,platform and evidence boundary baseline,read_complete
+GOV-004,run_record,output/runs/2026-07-15_initial_cloud_publish/RUN_STATE.md,current,2026-07-15,latest publication context,read_complete
+GOV-005,run_record,output/runs/2026-07-15_project_scaffold_relay_sync/RUN_STATE.md,current,2026-07-15,governance reconciliation history,read_complete
+GOV-006,user_directive,current conversation,current,2026-07-15,authority to revise constitution and related files,read_complete
