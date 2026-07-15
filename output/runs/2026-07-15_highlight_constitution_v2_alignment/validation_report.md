@@ -2,7 +2,7 @@
 
 ## Scope
 
-Validation covers the local, uncommitted revision on `agent/highlight-centered-constitution` after upstream commit `1388eeed9752b7ce1ece1f82f900482b0a44e437`.
+Validation covers the constitution v2 revision committed as `0d1df2cd16be3c39ea73d9cbfb775d0103e6e581` on `agent/highlight-centered-constitution`, based on upstream commit `1388eeed9752b7ce1ece1f82f900482b0a44e437`.
 
 ## Results
 
@@ -37,6 +37,10 @@ All four surfaces share major version 2.
 
 The environment did not include the third-party `jsonschema` Python package. Validation therefore used JSON parsing plus a local, read-only recursive validator covering every keyword currently used by the candidate example and the v2 strong-recommendation conditional gate. This is sufficient for the present schema/example contract, but it is not represented as an independent implementation of the entire Draft 2020-12 meta-schema.
 
-## Publication Boundary
+## Publication Evidence
 
-No commit, push, or Pull Request mutation was performed in this run.
+- Content commit: `0d1df2cd16be3c39ea73d9cbfb775d0103e6e581`.
+- Remote branch after content push: `origin/agent/highlight-centered-constitution` at the same commit.
+- Draft Pull Request: `https://github.com/Kyblearner/traveler/pull/1`.
+- Pull Request title and body were refreshed to describe the final v2 scope, impact, and checks.
+- This report update is a publication-audit follow-up and does not alter the validated constitution content.

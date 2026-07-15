@@ -2,10 +2,10 @@
 
 - run_id: `2026-07-15_highlight_constitution_v2_alignment`
 - workflow_type: `constitution_and_execution_surface_alignment`
-- status: `completed_local_revision`
-- current_phase: `validation_complete`
+- status: `published_for_review`
+- current_phase: `draft_pr_review`
 - created_at: `2026-07-15`
-- updated_at: `2026-07-15`
+- updated_at: `2026-07-16`
 - branch: `agent/highlight-centered-constitution`
 - upstream: `origin/agent/highlight-centered-constitution`
 - upstream_starting_head: `1388eeed9752b7ce1ece1f82f900482b0a44e437`
@@ -62,7 +62,13 @@
 ## Publication State
 
 - local_revision_complete: true
-- commit_created_in_this_run: false
-- push_completed_in_this_run: false
-- pull_request_updated_in_this_run: false
-- next_step_requires_user_direction: commit, push, and PR update if publication is desired.
+- content_commit: `0d1df2cd16be3c39ea73d9cbfb775d0103e6e581`
+- published_branch: `agent/highlight-centered-constitution`
+- remote_content_head_verified: `0d1df2cd16be3c39ea73d9cbfb775d0103e6e581`
+- commit_created_in_this_run: true
+- push_completed_in_this_run: true
+- pull_request_updated_in_this_run: true
+- pull_request: `https://github.com/Kyblearner/traveler/pull/1`
+- pull_request_state: `open_draft`
+- publication_audit: this record is a follow-up audit commit included in the same draft Pull Request.
+- next_step: review and merge Pull Request #1 when the constitutional change is accepted.
