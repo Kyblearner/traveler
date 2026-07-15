@@ -2,8 +2,8 @@
 
 - run_id: `2026-07-15_initial_cloud_publish`
 - workflow_type: `initial_git_commit_and_cloud_publish`
-- status: prepared_for_initial_commit
-- current_phase: validated_and_staged
+- status: completed_initial_cloud_publish
+- current_phase: complete
 - created_at: 2026-07-15
 - updated_at: 2026-07-15
 
@@ -44,8 +44,9 @@
 
 - Target and authentication verification: complete.
 - Scope inspection and validation: complete.
-- Local Git initialization and commit: pending.
-- Push and remote equality verification: pending.
+- Local Git initialization and content commit: complete.
+- Initial push and remote equality verification: complete.
+- Publication audit follow-up: recorded by the commit containing this final state.
 
 ## Pre-Publish Validation
 
@@ -62,8 +63,12 @@
 
 ## Publication Evidence
 
-- content_commit: pending
-- audit_commit: pending
-- remote_head_after_publish: pending
-- local_remote_head_match: pending
-- push_completed: false
+- content_commit: `8193663849c5d7a484df0073d710df11469eb94c` (`Initialize traveler project`).
+- audit_commit: this follow-up publication-record commit; use Git history as its SHA authority.
+- remote_head_after_initial_publish: `8193663849c5d7a484df0073d710df11469eb94c`.
+- local_remote_head_match_after_initial_publish: true.
+- published_repository: `https://github.com/Kyblearner/traveler`.
+- published_branch: `main`.
+- relay_repository_modified: false.
+- relay_draft_pr_modified_or_merged: false.
+- push_completed: true.
